@@ -154,6 +154,8 @@ models:
       backend: onnx
 
 pipeline:
+  configs:
+    frequency: 50
   data_flow: {}
   # No initial_values safetensors is provided for this policy; feedback tensors
   # intentionally start at zeros.
