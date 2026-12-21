@@ -23,8 +23,8 @@ set -e
 ASSET_NAME="gr00t_unitree_g1"
 VERSION="n17_apple_to_plate_0.0.2"
 
-# Hugging Face source for the policy. The repository is public and downloads
-# work anonymously.
+# Gated by an EULA, so downloads need a token that the pull-through cache cannot
+# forward; only override HF_ENDPOINT with a mirror that authenticates upstream.
 #
 # HF_REVISION is pinned to an immutable commit SHA for reproducibility: `main`
 # would let any new commit or force-push silently swap the multi-GB policy that
@@ -33,7 +33,9 @@ VERSION="n17_apple_to_plate_0.0.2"
 # only after re-validating a new revision.
 HF_REPO="nvidia/GR00T-N1.7-ApplePnP-V1"
 HF_REVISION="c3ba2c1dc19bd6543cc564702a8c23ca7e666659"
-HF_RESOLVE_BASE_URL="https://huggingface.co/${HF_REPO}/resolve/${HF_REVISION}"
+HF_ENDPOINT="${HF_ENDPOINT:-https://huggingface.co}"
+HF_RESOLVE_BASE_URL="${HF_ENDPOINT}/${HF_REPO}/resolve/${HF_REVISION}"
+# The EULA is accepted by a human on the upstream model page.
 # shellcheck disable=SC2034
 EULA_URL="https://huggingface.co/${HF_REPO}"
 
